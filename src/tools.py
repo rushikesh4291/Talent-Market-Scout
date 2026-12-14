@@ -108,13 +108,13 @@ def search_adzuna_jobs(
             return {
                 "postings": [],
                 "total_available": 0,
-                "error": f"Adzuna HTTP {resp.status_code}: {resp.text[:160]}",
+                "error": f"Adzuna HTTP {resp.status_code}",
             }
         except requests.Timeout:
             last_error = "Adzuna API request timed out"
             time.sleep(1.5 * (2 ** attempt))
         except requests.RequestException as exc:
-            last_error = f"Adzuna request error: {exc}"
+            last_error = f"Adzuna request error ({type(exc).__name__})"
             time.sleep(1.0)
 
     return {"postings": [], "total_available": 0, "error": last_error}

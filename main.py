@@ -67,7 +67,7 @@ def run_cli():
     print(render_brief_markdown(result["brief"]))
     print("=" * 72)
 
-    slug = args.slug or _slugify(raw_request)
+    slug = _slugify(args.slug or raw_request)
     json_path, md_path = save_run_outputs(result, args.out_dir, slug)
     print(f"Saved JSON brief:     {json_path}")
     print(f"Saved Markdown brief: {md_path}")
